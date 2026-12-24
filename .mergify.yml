@@ -1,0 +1,38 @@
+queue_rules:
+  - name: db158q
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = db158-gate
+
+merge_protections:
+  - name: db158-ready
+    if:
+      - base = main
+    success_conditions:
+      - -draft
+  - name: db158-prule
+    if:
+      - head = db158-prule
+    success_conditions:
+      - label = db158-protlabel
+
+merge_protections_settings:
+  post_comment: false
+  auto_merge_conditions:
+    - or:
+        - and:
+            - head = db158-label
+            - label = db158-entry
+        - and:
+            - head = db158-queued
+            - label = db158-entry
+        - and:
+            - head = db158-prot
+            - label = db158-entry
+        - and:
+            - head = db158-prule
+            - label = db158-entry
+        - and:
+            - head = db158-check
+            - check-success = db158-entrychk
