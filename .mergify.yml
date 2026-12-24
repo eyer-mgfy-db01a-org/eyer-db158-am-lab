@@ -1,4 +1,10 @@
 queue_rules:
+  - name: db158qlabel
+    queue_conditions:
+      - base = main
+      - label = db158-qentry
+    merge_conditions:
+      - check-success = db158-gate
   - name: db158q
     queue_conditions:
       - base = main
